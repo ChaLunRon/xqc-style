@@ -1,0 +1,5 @@
+uiautomation>=2.0.29
+pywin32>=311
+psutil>=7.2
+pystray>=0.19
+Pillow>=10

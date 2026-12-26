@@ -1,0 +1,35 @@
+# Python bytecode and test/tool caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime products (relative to this .gitignore)
+/records/
+/logs/
+/exports/
+/run/
+*.tmp
+*.log
+
+# Local-only reference material, archives and development scratch files
+/_dev/
+/_ref/
+*.bak
+
+# Virtual environments and local environment files
+/.venv/
+/venv/
+.env
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>xqc 输入框测试页（本地夹具）</title>
+<style>body{font:16px/1.6 sans-serif;padding:24px} .box{width:640px;padding:10px;border:2px solid #888;margin:8px 0;min-height:28px} textarea{width:660px;height:90px;font:16px sans-serif} #log{color:#555;margin-top:12px}</style></head>
+<body><h3>xqc 输入框测试页（本地夹具）</h3>
+<label>textarea：</label><textarea id="ta">帮我写个周报，不要太长</textarea>
+<label>contenteditable（模拟聊天/AI 输入框）：</label>
+<div id="ce" class="box" contenteditable="true">周末去爬山吧，记得带水</div>
+<label>普通 input：</label><input id="inp" class="box" value="今天晚上一起吃饭吗">
+<div id="log">events: 0</div>
+<script>
+window.__ev = {input:0, beforeinput:0, lastInput:''};
+for (const id of ['ta','ce','inp']) {
+  const el = document.getElementById(id);
+  el.addEventListener('input', e => { window.__ev.input++; window.__ev.lastInput = id + ':' + (el.value ?? el.innerText); document.getElementById('log').textContent = 'events: ' + JSON.stringify(window.__ev); });
+}
+</script>
+</body></html>
